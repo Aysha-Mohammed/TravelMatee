@@ -1,37 +1,39 @@
-
 import { useState } from 'react'
 import './App.css'
 
 import Home from './pages/Home'
 import Explore from './pages/Explore'
 import DestinationDetails from './pages/DestinationDetails'
+import PlaceOverview from './pages/PlaceOverview'
+import Login from './pages/Login'
 
 function App() {
   const [page, setPage] = useState('home')
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedDestination, setSelectedDestination] = useState(null)
+  const [user, setUser] = useState(null)
 
   function handleNavigate(nextPage) {
-  if (nextPage === 'about' || nextPage === 'destinations') {
-    setPage('home')
+    if (nextPage === 'about' || nextPage === 'destinations') {
+      setPage('home')
 
-    setTimeout(() => {
-      document
-        .getElementById(nextPage)
-        ?.scrollIntoView({ behavior: 'smooth' })
-    }, 100)
+      setTimeout(() => {
+        document
+          .getElementById(nextPage)
+          ?.scrollIntoView({ behavior: 'smooth' })
+      }, 100)
 
-    return
+      return
+    }
+
+    setPage(nextPage)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  setPage(nextPage)
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-
+  // Any search (city, country, "City, Country") opens the place page
   function handleSearch(query) {
     setSearchQuery(query)
-    setPage('explore')
+    setPage('place')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -41,6 +43,38 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  function handleLoginSuccess(userData) {
+    setUser(userData)
+    setPage('home')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function handleLogout() {
+    setUser(null)
+    setPage('home')
+  }
+
+  if (page === 'login') {
+    return (
+      <Login
+        onNavigate={handleNavigate}
+        onLoginSuccess={handleLoginSuccess}
+      />
+    )
+  }
+
+  if (page === 'place') {
+    return (
+      <PlaceOverview
+        query={searchQuery}
+        onNavigate={handleNavigate}
+        onSearch={handleSearch}
+        user={user}
+        onLogout={handleLogout}
+      />
+    )
+  }
+
   if (page === 'explore') {
     return (
       <Explore
@@ -48,6 +82,8 @@ function App() {
         onSearch={handleSearch}
         onDestinationSelect={handleDestinationSelect}
         initialQuery={searchQuery}
+        user={user}
+        onLogout={handleLogout}
       />
     )
   }
@@ -57,6 +93,8 @@ function App() {
       <DestinationDetails
         destination={selectedDestination}
         onNavigate={handleNavigate}
+        user={user}
+        onLogout={handleLogout}
       />
     )
   }
@@ -66,9 +104,10 @@ function App() {
       onNavigate={handleNavigate}
       onSearch={handleSearch}
       onDestinationSelect={handleDestinationSelect}
+      user={user}
+      onLogout={handleLogout}
     />
   )
 }
 
 export default App
-
