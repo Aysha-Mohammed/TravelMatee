@@ -1,0 +1,227 @@
+/* Nearby places section — matches the magazine style of DestinationDetails */
+
+.magazine-page .nearby-section {
+  background: #fbf8f1;
+}
+
+/* Tabs + radius */
+
+.nearby-controls {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.nearby-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nearby-tab {
+  border: 1px solid #d9d1c3;
+  background: transparent;
+  color: #315b48;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nearby-tab:hover {
+  border-color: #315b48;
+}
+
+.nearby-tab.active {
+  background: #315b48;
+  border-color: #315b48;
+  color: #ffffff;
+}
+
+.nearby-radius {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a47e4f;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nearby-radius select {
+  border: 1px solid #d9d1c3;
+  background: #fbf8f1;
+  color: #263b32;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+/* List + map layout */
+
+.nearby-layout {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.nearby-list {
+  max-height: 520px;
+  overflow-y: auto;
+  border-top: 1px solid #d9d1c3;
+  padding-right: 6px;
+}
+
+.nearby-card {
+  display: flex;
+  gap: 18px;
+  padding: 20px 8px;
+  border-bottom: 1px solid #e4dfd4;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nearby-card:hover {
+  background: #f3efe5;
+}
+
+.nearby-card.selected {
+  background: #eeeee5;
+}
+
+.nearby-number {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: #a47e4f;
+  min-width: 28px;
+}
+
+.nearby-info {
+  min-width: 0;
+}
+
+.nearby-type {
+  color: #a47e4f;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.nearby-info h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+  margin: 6px 0;
+  color: #263b32;
+}
+
+.nearby-address {
+  color: #777b73;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.nearby-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: #59665c;
+}
+
+.nearby-meta a {
+  color: #315b48;
+  font-weight: 600;
+}
+
+.nearby-meta a:hover {
+  color: #a47e4f;
+}
+
+.nearby-message {
+  padding: 30px 8px;
+  color: #777b73;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.nearby-error {
+  color: #9a4a3a;
+}
+
+/* Map */
+
+.nearby-map-wrapper {
+  position: sticky;
+  top: 20px;
+}
+
+.nearby-map {
+  width: 100%;
+  height: 520px;
+  border: 1px solid #e4dfd4;
+  z-index: 0; /* keeps Leaflet below the navbar */
+}
+
+.nearby-map-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eeeee5;
+  color: #777b73;
+}
+
+.nearby-credit {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  color: #9a9d94;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+/* Mobile */
+
+@media (max-width: 850px) {
+  .nearby-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* show the map above the list on small screens */
+  .nearby-map-wrapper {
+    position: static;
+    order: -1;
+  }
+
+  .nearby-map {
+    height: 320px;
+  }
+
+  .nearby-list {
+    max-height: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .nearby-tab {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .nearby-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
