@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Explore from './pages/Explore'
 import DestinationDetails from './pages/DestinationDetails'
 import PlaceOverview from './pages/PlaceOverview'
+import AiAssistant from './pages/AiAssistant'
 import Login from './pages/Login'
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedDestination, setSelectedDestination] = useState(null)
   const [user, setUser] = useState(null)
+  const [aiDestination, setAiDestination] = useState('')
 
   function handleNavigate(nextPage) {
     if (nextPage === 'about' || nextPage === 'destinations') {
@@ -34,6 +36,12 @@ function App() {
   function handleSearch(query) {
     setSearchQuery(query)
     setPage('place')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  // Opens the AI Trip Planner, optionally with a destination already filled in
+  function handlePlanTrip(destination) {
+    setAiDestination(destination || '')
+    setPage('ai')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -67,6 +75,20 @@ function App() {
     return (
       <PlaceOverview
         query={searchQuery}
+        onNavigate={handleNavigate}
+        onSearch={handleSearch}
+        onPlanTrip={handlePlanTrip}
+        user={user}
+        onLogout={handleLogout}
+      />
+    )
+  }
+
+   if (page === 'ai') {
+    return (
+      <AiAssistant
+        key={aiDestination}
+        initialDestination={aiDestination}
         onNavigate={handleNavigate}
         onSearch={handleSearch}
         user={user}
