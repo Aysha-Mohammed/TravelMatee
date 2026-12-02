@@ -9,6 +9,7 @@ const bcrypt = require('bcryptjs');
 
 const User = require('./models/User');
 const placesRouter = require('./routes/places');
+const aiRouter = require('./routes/ai');
 // Use public DNS resolvers if local DNS blocks SRV lookups
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
@@ -33,6 +34,8 @@ app.get('/', (req, res) => {
 });
 // Nearby places (OpenStreetMap)
 app.use('/api/places', placesRouter);
+// AI Trip Planner (Google Gemini)
+app.use('/api/ai', aiRouter);
 // Signup Route
 app.post('/api/auth/signup', async (req, res) => {
   try {
