@@ -236,6 +236,16 @@ function PlaceOverview({ query, onNavigate, onSearch, user, onLogout }) {
               {showsCountry && `${place.country} · `}
               Explore your destination with TravelMate
             </p>
+            
+            {onPlanTrip && (
+              <button
+                type="button"
+                className="place-ai-button"
+                onClick={() => onPlanTrip(place.name)}
+              >
+                ✦ Plan a trip to {place.name} with AI
+              </button>
+            )} 
 
             <div className="place-categories">
               {CATEGORY_CARDS.map((card) => (
