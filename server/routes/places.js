@@ -165,10 +165,11 @@ async function runOverpass(query) {
       })
   );
 
-  try {
+    try {
     return await Promise.any(attempts);
   } catch (allFailed) {
-    throw new Error('All Overpass servers failed or timed out');
+    console.error('Overpass errors:',allFailed);
+    throw new Error('All Overpass servers failed or timed out', {cause: allFailed});
   }
 }
 
